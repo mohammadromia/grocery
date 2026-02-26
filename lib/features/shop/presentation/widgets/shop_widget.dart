@@ -27,12 +27,7 @@ class ShopCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-                child: CachedNetworkImageCustom(
-                  url: shop.coverPhoto,
-                  height: 160,
-                  width: double.infinity,
-                  boxFit: BoxFit.cover,
-                ),
+                child: CachedNetworkImageCustom(url: shop.coverPhoto, height: 160),
               ),
               if (isOpen != null) StatusShopWidget(isOpen: isOpen),
             ],

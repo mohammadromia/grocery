@@ -26,14 +26,13 @@ class ShopCubit extends Cubit<ShopState> {
     });
   }
 
-  // دالة تحديث نص البحث
   void updateSearchQuery(String query) {
     state.maybeWhen(
       loaded: (shops, _, openOnly, sortType, _) {
         emit(
           ShopState.loaded(
             shops: shops,
-            filteredShops: shops, // مؤقت حتى يتم تطبيق الفلترة
+            filteredShops: shops, 
             openOnly: openOnly,
             sortType: sortType,
             searchQuery: query,
@@ -101,26 +100,21 @@ class ShopCubit extends Cubit<ShopState> {
   void _applyFilters() {
     state.maybeWhen(
       loaded: (shops, _, openOnly, sortType, searchQuery) {
-        // نستخدم Iterable للعمل على القائمة بكفاءة
         Iterable<ShopModel> updated = List.from(shops);
 
-        // 1. فلترة البحث (الاسم والوصف)
         if (searchQuery.isNotEmpty) {
           final query = searchQuery.toLowerCase();
           updated = updated.where((shop) {
             final name = (shop.shopName?.en ?? "").toLowerCase();
             final description = (shop.description?.en ?? "").toLowerCase();
-            // يمكنك إضافة البحث في الاسم العربي أيضاً إذا وجد
             return name.contains(query) || description.contains(query);
           });
         }
 
-        // 2. فلترة المفتوح فقط
         if (openOnly) {
           updated = updated.where((shop) => shop.availability == true);
         }
 
-        // 3. الترتيب
         List<ShopModel> finalResult = updated.toList();
         if (sortType == ShopSortType.minimumOrder) {
           finalResult.sort((a, b) => a.minimumOrderAmount.compareTo(b.minimumOrderAmount));
