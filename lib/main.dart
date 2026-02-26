@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:test_rightware/core/di/locator.dart';
 import 'package:test_rightware/routers/app_router.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.bottom, SystemUiOverlay.top]);
-  // await Future.wait([EasyLocalization.ensureInitialized()]);
-  configureDependencies();
-  runApp(MyApp());
+  await Future.wait([dotenv.load(fileName: ".env"), configurationDependencies()]);
+  runApp(const MyApp());
 }
 
-void configureDependencies() {}
-
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
-  final _appRouter = AppRouter();
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +24,9 @@ class MyApp extends StatelessWidget {
         if (currentFocus?.hasPrimaryFocus == true) currentFocus?.unfocus();
       },
       child: MaterialApp.router(
-        routerConfig: _appRouter.config(),
+        routerConfig: getIt<AppRouter>().config(),
         debugShowCheckedModeBanner: false,
-
-        title: 'test_rightware',
+        title: 'rightware',
       ),
     );
   }

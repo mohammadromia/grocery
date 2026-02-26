@@ -10,20 +10,21 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i2;
-import 'package:test_rightware/init_page.dart' as _i1;
+import 'package:test_rightware/features/shop/presentation/pages/shop_page.dart'
+    as _i1;
 
 /// generated route for
-/// [_i1.InitPage]
-class InitRoute extends _i2.PageRouteInfo<void> {
-  const InitRoute({List<_i2.PageRouteInfo>? children})
-    : super(InitRoute.name, initialChildren: children);
+/// [_i1.ShopPage]
+class ShopRoute extends _i2.PageRouteInfo<void> {
+  const ShopRoute({List<_i2.PageRouteInfo>? children})
+    : super(ShopRoute.name, initialChildren: children);
 
-  static const String name = 'InitRoute';
+  static const String name = 'ShopRoute';
 
   static _i2.PageInfo page = _i2.PageInfo(
     name,
     builder: (data) {
-      return const _i1.InitPage();
+      return _i2.WrappedRoute(child: const _i1.ShopPage());
     },
   );
 }
