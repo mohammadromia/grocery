@@ -1,16 +1,69 @@
-# test_rightware
+Flutter Grocery Shop App
 
-A new Flutter project.
+A Flutter application that displays a list of grocery shops with search, filter, and sort functionality. Built using Cubit/BLoC for state management.
 
-## Getting Started
+connect server using dio
 
-This project is a starting point for a Flutter application.
+Features
 
-A few resources to get you started if this is your first Flutter project:
+Display Shops: Each shop card shows:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Cover Photo
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Shop Name
+
+Description
+
+Estimated Delivery Time (ETA)
+
+Minimum Order Amount
+
+Location
+
+Availability Badge (Open/Closed)
+
+Search: Debounced search by shop name or description.
+
+Sort:
+
+ETA (Ascending)
+
+Minimum Order Amount (Ascending)
+
+Filter:
+
+Toggle between "Open Only" and "All"
+
+State Management:
+
+BLoC/Cubit architecture
+
+Clear button to reset filters
+
+No Results state
+
+Error Handling: Graceful handling of network errors with loading, error, and empty states.
+
+Architecture
+
+State Management: Cubit (Flutter Bloc)
+
+Dependency Injection: Injectable + get_it
+
+Networking: API integration for fetching shops
+
+Secure Config: API keys are stored in .env
+
+architecture (clean architecture)
+
+lib/
+ ├─ core/           # Shared utilities, styles, and widgets
+ ├─ features/
+ │   └─ shop/
+ │       ├─ data/   # API, repositories
+ │       ├─ domain/ # Models
+ │       └─ presentation/
+ │           ├─ cubit/   # ShopCubit & ShopState
+ │           ├─ widgets/ # ShopCard, FilterSheet
+ │           └─ pages/   # ShopPage
+ └─ main.dart
