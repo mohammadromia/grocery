@@ -12,17 +12,11 @@ part of 'shop_cubit.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$ShopState implements DiagnosticableTreeMixin {
+mixin _$ShopState {
 
 
 
 
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
-    ..add(DiagnosticsProperty('type', 'ShopState'))
-    ;
-}
 
 @override
 bool operator ==(Object other) {
@@ -34,7 +28,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+String toString() {
   return 'ShopState()';
 }
 
@@ -61,15 +55,15 @@ extension ShopStatePatterns on ShopState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ShopInitial value)?  initial,TResult Function( ShopLoading value)?  loading,TResult Function( ShopError value)?  error,TResult Function( ShopLoaded value)?  loaded,TResult Function( ShopEmpty value)?  empty,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ShopInitial value)?  initial,TResult Function( ShopLoading value)?  loading,TResult Function( ShopEmpty value)?  empty,TResult Function( ShopError value)?  error,TResult Function( ShopLoaded value)?  loaded,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case ShopInitial() when initial != null:
 return initial(_that);case ShopLoading() when loading != null:
-return loading(_that);case ShopError() when error != null:
+return loading(_that);case ShopEmpty() when empty != null:
+return empty(_that);case ShopError() when error != null:
 return error(_that);case ShopLoaded() when loaded != null:
-return loaded(_that);case ShopEmpty() when empty != null:
-return empty(_that);case _:
+return loaded(_that);case _:
   return orElse();
 
 }
@@ -87,15 +81,15 @@ return empty(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ShopInitial value)  initial,required TResult Function( ShopLoading value)  loading,required TResult Function( ShopError value)  error,required TResult Function( ShopLoaded value)  loaded,required TResult Function( ShopEmpty value)  empty,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ShopInitial value)  initial,required TResult Function( ShopLoading value)  loading,required TResult Function( ShopEmpty value)  empty,required TResult Function( ShopError value)  error,required TResult Function( ShopLoaded value)  loaded,}){
 final _that = this;
 switch (_that) {
 case ShopInitial():
 return initial(_that);case ShopLoading():
-return loading(_that);case ShopError():
+return loading(_that);case ShopEmpty():
+return empty(_that);case ShopError():
 return error(_that);case ShopLoaded():
-return loaded(_that);case ShopEmpty():
-return empty(_that);case _:
+return loaded(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -112,15 +106,15 @@ return empty(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ShopInitial value)?  initial,TResult? Function( ShopLoading value)?  loading,TResult? Function( ShopError value)?  error,TResult? Function( ShopLoaded value)?  loaded,TResult? Function( ShopEmpty value)?  empty,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ShopInitial value)?  initial,TResult? Function( ShopLoading value)?  loading,TResult? Function( ShopEmpty value)?  empty,TResult? Function( ShopError value)?  error,TResult? Function( ShopLoaded value)?  loaded,}){
 final _that = this;
 switch (_that) {
 case ShopInitial() when initial != null:
 return initial(_that);case ShopLoading() when loading != null:
-return loading(_that);case ShopError() when error != null:
+return loading(_that);case ShopEmpty() when empty != null:
+return empty(_that);case ShopError() when error != null:
 return error(_that);case ShopLoaded() when loaded != null:
-return loaded(_that);case ShopEmpty() when empty != null:
-return empty(_that);case _:
+return loaded(_that);case _:
   return null;
 
 }
@@ -137,14 +131,14 @@ return empty(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String errorMessage)?  error,TResult Function( List<ShopModel> shops,  List<ShopModel> filteredShops,  bool openOnly,  ShopSortType sortType)?  loaded,TResult Function()?  empty,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  empty,TResult Function( String errorMessage)?  error,TResult Function( List<ShopModel> shops,  List<ShopModel> filteredShops,  bool openOnly,  ShopSortType sortType,  String searchQuery)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ShopInitial() when initial != null:
 return initial();case ShopLoading() when loading != null:
-return loading();case ShopError() when error != null:
+return loading();case ShopEmpty() when empty != null:
+return empty();case ShopError() when error != null:
 return error(_that.errorMessage);case ShopLoaded() when loaded != null:
-return loaded(_that.shops,_that.filteredShops,_that.openOnly,_that.sortType);case ShopEmpty() when empty != null:
-return empty();case _:
+return loaded(_that.shops,_that.filteredShops,_that.openOnly,_that.sortType,_that.searchQuery);case _:
   return orElse();
 
 }
@@ -162,14 +156,14 @@ return empty();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String errorMessage)  error,required TResult Function( List<ShopModel> shops,  List<ShopModel> filteredShops,  bool openOnly,  ShopSortType sortType)  loaded,required TResult Function()  empty,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  empty,required TResult Function( String errorMessage)  error,required TResult Function( List<ShopModel> shops,  List<ShopModel> filteredShops,  bool openOnly,  ShopSortType sortType,  String searchQuery)  loaded,}) {final _that = this;
 switch (_that) {
 case ShopInitial():
 return initial();case ShopLoading():
-return loading();case ShopError():
+return loading();case ShopEmpty():
+return empty();case ShopError():
 return error(_that.errorMessage);case ShopLoaded():
-return loaded(_that.shops,_that.filteredShops,_that.openOnly,_that.sortType);case ShopEmpty():
-return empty();case _:
+return loaded(_that.shops,_that.filteredShops,_that.openOnly,_that.sortType,_that.searchQuery);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -186,14 +180,14 @@ return empty();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String errorMessage)?  error,TResult? Function( List<ShopModel> shops,  List<ShopModel> filteredShops,  bool openOnly,  ShopSortType sortType)?  loaded,TResult? Function()?  empty,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  empty,TResult? Function( String errorMessage)?  error,TResult? Function( List<ShopModel> shops,  List<ShopModel> filteredShops,  bool openOnly,  ShopSortType sortType,  String searchQuery)?  loaded,}) {final _that = this;
 switch (_that) {
 case ShopInitial() when initial != null:
 return initial();case ShopLoading() when loading != null:
-return loading();case ShopError() when error != null:
+return loading();case ShopEmpty() when empty != null:
+return empty();case ShopError() when error != null:
 return error(_that.errorMessage);case ShopLoaded() when loaded != null:
-return loaded(_that.shops,_that.filteredShops,_that.openOnly,_that.sortType);case ShopEmpty() when empty != null:
-return empty();case _:
+return loaded(_that.shops,_that.filteredShops,_that.openOnly,_that.sortType,_that.searchQuery);case _:
   return null;
 
 }
@@ -204,7 +198,7 @@ return empty();case _:
 /// @nodoc
 
 
-class ShopInitial with DiagnosticableTreeMixin implements ShopState {
+class ShopInitial implements ShopState {
   const ShopInitial();
   
 
@@ -212,12 +206,6 @@ class ShopInitial with DiagnosticableTreeMixin implements ShopState {
 
 
 
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
-    ..add(DiagnosticsProperty('type', 'ShopState.initial'))
-    ;
-}
 
 @override
 bool operator ==(Object other) {
@@ -229,7 +217,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+String toString() {
   return 'ShopState.initial()';
 }
 
@@ -242,7 +230,7 @@ String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
 /// @nodoc
 
 
-class ShopLoading with DiagnosticableTreeMixin implements ShopState {
+class ShopLoading implements ShopState {
   const ShopLoading();
   
 
@@ -250,12 +238,6 @@ class ShopLoading with DiagnosticableTreeMixin implements ShopState {
 
 
 
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
-    ..add(DiagnosticsProperty('type', 'ShopState.loading'))
-    ;
-}
 
 @override
 bool operator ==(Object other) {
@@ -267,7 +249,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+String toString() {
   return 'ShopState.loading()';
 }
 
@@ -280,7 +262,39 @@ String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
 /// @nodoc
 
 
-class ShopError with DiagnosticableTreeMixin implements ShopState {
+class ShopEmpty implements ShopState {
+  const ShopEmpty();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShopEmpty);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'ShopState.empty()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class ShopError implements ShopState {
   const ShopError({required this.errorMessage});
   
 
@@ -293,12 +307,6 @@ class ShopError with DiagnosticableTreeMixin implements ShopState {
 $ShopErrorCopyWith<ShopError> get copyWith => _$ShopErrorCopyWithImpl<ShopError>(this, _$identity);
 
 
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
-    ..add(DiagnosticsProperty('type', 'ShopState.error'))
-    ..add(DiagnosticsProperty('errorMessage', errorMessage));
-}
 
 @override
 bool operator ==(Object other) {
@@ -310,7 +318,7 @@ bool operator ==(Object other) {
 int get hashCode => Object.hash(runtimeType,errorMessage);
 
 @override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+String toString() {
   return 'ShopState.error(errorMessage: $errorMessage)';
 }
 
@@ -352,8 +360,8 @@ as String,
 /// @nodoc
 
 
-class ShopLoaded with DiagnosticableTreeMixin implements ShopState {
-  const ShopLoaded({required final  List<ShopModel> shops, final  List<ShopModel> filteredShops = const [], this.openOnly = false, this.sortType = ShopSortType.none}): _shops = shops,_filteredShops = filteredShops;
+class ShopLoaded implements ShopState {
+  const ShopLoaded({required final  List<ShopModel> shops, required final  List<ShopModel> filteredShops, this.openOnly = false, this.sortType = ShopSortType.none, this.searchQuery = ''}): _shops = shops,_filteredShops = filteredShops;
   
 
  final  List<ShopModel> _shops;
@@ -364,7 +372,7 @@ class ShopLoaded with DiagnosticableTreeMixin implements ShopState {
 }
 
  final  List<ShopModel> _filteredShops;
-@JsonKey() List<ShopModel> get filteredShops {
+ List<ShopModel> get filteredShops {
   if (_filteredShops is EqualUnmodifiableListView) return _filteredShops;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_filteredShops);
@@ -372,6 +380,7 @@ class ShopLoaded with DiagnosticableTreeMixin implements ShopState {
 
 @JsonKey() final  bool openOnly;
 @JsonKey() final  ShopSortType sortType;
+@JsonKey() final  String searchQuery;
 
 /// Create a copy of ShopState
 /// with the given fields replaced by the non-null parameter values.
@@ -380,25 +389,19 @@ class ShopLoaded with DiagnosticableTreeMixin implements ShopState {
 $ShopLoadedCopyWith<ShopLoaded> get copyWith => _$ShopLoadedCopyWithImpl<ShopLoaded>(this, _$identity);
 
 
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
-    ..add(DiagnosticsProperty('type', 'ShopState.loaded'))
-    ..add(DiagnosticsProperty('shops', shops))..add(DiagnosticsProperty('filteredShops', filteredShops))..add(DiagnosticsProperty('openOnly', openOnly))..add(DiagnosticsProperty('sortType', sortType));
-}
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShopLoaded&&const DeepCollectionEquality().equals(other._shops, _shops)&&const DeepCollectionEquality().equals(other._filteredShops, _filteredShops)&&(identical(other.openOnly, openOnly) || other.openOnly == openOnly)&&(identical(other.sortType, sortType) || other.sortType == sortType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShopLoaded&&const DeepCollectionEquality().equals(other._shops, _shops)&&const DeepCollectionEquality().equals(other._filteredShops, _filteredShops)&&(identical(other.openOnly, openOnly) || other.openOnly == openOnly)&&(identical(other.sortType, sortType) || other.sortType == sortType)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_shops),const DeepCollectionEquality().hash(_filteredShops),openOnly,sortType);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_shops),const DeepCollectionEquality().hash(_filteredShops),openOnly,sortType,searchQuery);
 
 @override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ShopState.loaded(shops: $shops, filteredShops: $filteredShops, openOnly: $openOnly, sortType: $sortType)';
+String toString() {
+  return 'ShopState.loaded(shops: $shops, filteredShops: $filteredShops, openOnly: $openOnly, sortType: $sortType, searchQuery: $searchQuery)';
 }
 
 
@@ -409,7 +412,7 @@ abstract mixin class $ShopLoadedCopyWith<$Res> implements $ShopStateCopyWith<$Re
   factory $ShopLoadedCopyWith(ShopLoaded value, $Res Function(ShopLoaded) _then) = _$ShopLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<ShopModel> shops, List<ShopModel> filteredShops, bool openOnly, ShopSortType sortType
+ List<ShopModel> shops, List<ShopModel> filteredShops, bool openOnly, ShopSortType sortType, String searchQuery
 });
 
 
@@ -426,55 +429,18 @@ class _$ShopLoadedCopyWithImpl<$Res>
 
 /// Create a copy of ShopState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? shops = null,Object? filteredShops = null,Object? openOnly = null,Object? sortType = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? shops = null,Object? filteredShops = null,Object? openOnly = null,Object? sortType = null,Object? searchQuery = null,}) {
   return _then(ShopLoaded(
 shops: null == shops ? _self._shops : shops // ignore: cast_nullable_to_non_nullable
 as List<ShopModel>,filteredShops: null == filteredShops ? _self._filteredShops : filteredShops // ignore: cast_nullable_to_non_nullable
 as List<ShopModel>,openOnly: null == openOnly ? _self.openOnly : openOnly // ignore: cast_nullable_to_non_nullable
 as bool,sortType: null == sortType ? _self.sortType : sortType // ignore: cast_nullable_to_non_nullable
-as ShopSortType,
+as ShopSortType,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
 
 }
-
-/// @nodoc
-
-
-class ShopEmpty with DiagnosticableTreeMixin implements ShopState {
-  const ShopEmpty();
-  
-
-
-
-
-
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
-    ..add(DiagnosticsProperty('type', 'ShopState.empty'))
-    ;
-}
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShopEmpty);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ShopState.empty()';
-}
-
-
-}
-
-
-
 
 // dart format on

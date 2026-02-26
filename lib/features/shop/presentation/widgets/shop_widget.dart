@@ -29,7 +29,7 @@ class ShopCard extends StatelessWidget {
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
                 child: CachedNetworkImageCustom(
                   url: shop.coverPhoto,
-                  height: 180,
+                  height: 160,
                   width: double.infinity,
                   boxFit: BoxFit.cover,
                 ),
@@ -46,10 +46,10 @@ class ShopCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Shop Name
-                Text(shop.shopName?.ar ?? '', style: titleStyle(isBold: true)),
+                Text(shop.shopName?.en ?? '', style: titleStyle(isBold: true)),
 
                 // Description
-                Text(shop.description?.ar ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: infoStyle()),
+                Text(shop.description?.en ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: infoStyle()),
 
                 // ETA and Minimum Order
                 Row(
@@ -73,7 +73,7 @@ class ShopCard extends StatelessWidget {
                   color: AppColors.red,
 
                   widget: Expanded(
-                    child: Text("${shop.address?.city ?? ''}, ${shop.address?.street ?? ''}", style: smallTextStyle()),
+                    child: Text("${shop.address?.city ?? ''}, ${shop.address?.street ?? ''}", style: infoStyle()),
                   ),
                 ),
               ],

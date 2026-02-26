@@ -22,7 +22,7 @@ class ShopPage extends StatelessWidget implements AutoRouteWrapper {
         builder: (context, state) {
           return state.maybeMap(
             loading: (_) => const Center(child: CircularProgressIndicator()),
-            error: (state) => CustomStatusWidget(state.errorMessage, () => context.read<ShopCubit>().getShpos()),
+            error: (state) => CustomStatusWidget(state.errorMessage, () => context.read<ShopCubit>().getShops()),
             loaded: (state) {
               if (state.filteredShops.isEmpty) {
                 return const Center(child: Text('No Results Found'));
@@ -33,7 +33,7 @@ class ShopPage extends StatelessWidget implements AutoRouteWrapper {
                 itemBuilder: (context, index) => ShopCard(shop: state.filteredShops[index]),
               );
             },
-            empty: (value) => CustomStatusWidget('No shops available', () => context.read<ShopCubit>().getShpos()),
+            empty: (value) => CustomStatusWidget('No shops available', () => context.read<ShopCubit>().getShops()),
             orElse: () => const SizedBox.shrink(),
           );
         },
@@ -44,12 +44,13 @@ class ShopPage extends StatelessWidget implements AutoRouteWrapper {
   void _showFilterBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       builder: (_) => BlocProvider.value(value: context.read<ShopCubit>(), child: const FilterSheet()),
     );
   }
 
   @override
   Widget wrappedRoute(BuildContext context) {
-    return BlocProvider(create: (context) => getIt<ShopCubit>()..getShpos(), child: this);
+    return BlocProvider(create: (context) => getIt<ShopCubit>()..getShops(), child: this);
   }
 }

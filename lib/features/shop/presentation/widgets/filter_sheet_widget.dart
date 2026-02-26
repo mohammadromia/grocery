@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:test_rightware/core/style/text_style.dart';
 import 'package:test_rightware/features/shop/presentation/cubit/shop_cubit.dart';
 
 class FilterSheet extends StatelessWidget {
@@ -15,12 +16,20 @@ class FilterSheet extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                mainAxisSize: .min,
+                crossAxisAlignment: .start,
                 children: [
-                  const Text("Filters & Sorting", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 16),
+                  Text("Filters", style: titleStyle()),
 
+                  TextField(
+                    onChanged: (value) => context.read<ShopCubit>().updateSearchQuery(value),
+                    decoration: InputDecoration(
+                      hintText: 'Search shops or description...',
+                      prefixIcon: const Icon(Icons.search),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                  ),
                   // 🔹 Open Only
                   SwitchListTile(
                     title: const Text("Open Only"),
@@ -50,8 +59,6 @@ class FilterSheet extends StatelessWidget {
                     groupValue: loadedState.sortType,
                     onChanged: (value) => context.read<ShopCubit>().changeSort(value!),
                   ),
-
-                  const SizedBox(height: 12),
 
                   Row(
                     children: [
